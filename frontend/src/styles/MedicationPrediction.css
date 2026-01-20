@@ -1,0 +1,482 @@
+.medication-prediction {
+  padding: 20px;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  border-radius: 8px;
+  margin: 20px 0;
+}
+
+.prediction-container {
+  background: white;
+  border-radius: 8px;
+  padding: 25px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+}
+
+.prediction-container h3 {
+  color: #667eea;
+  margin-bottom: 20px;
+  font-size: 1.4em;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+/* Input Section */
+.input-section {
+  margin-bottom: 25px;
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.medication-input {
+  flex: 1;
+  display: flex;
+  gap: 10px;
+  min-width: 300px;
+}
+
+.medication-input input {
+  flex: 1;
+  padding: 10px 15px;
+  border: 2px solid #e5e7eb;
+  border-radius: 6px;
+  font-size: 1em;
+  transition: all 0.3s ease;
+}
+
+.medication-input input:focus {
+  outline: none;
+  border-color: #667eea;
+  box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+}
+
+.medication-input button,
+.extract-btn {
+  padding: 10px 20px;
+  background-color: #667eea;
+  color: white;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  font-weight: 600;
+  transition: all 0.3s ease;
+}
+
+.medication-input button:hover:not(:disabled),
+.extract-btn:hover:not(:disabled) {
+  background-color: #5568d3;
+  transform: translateY(-2px);
+  box-shadow: 0 5px 15px rgba(102, 126, 234, 0.3);
+}
+
+.medication-input button:disabled,
+.extract-btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+/* Medication List */
+.medication-list {
+  margin-bottom: 25px;
+}
+
+.medication-list h4 {
+  color: #374151;
+  margin-bottom: 12px;
+  font-size: 1.1em;
+}
+
+.no-items {
+  color: #9ca3af;
+  font-style: italic;
+  margin-left: 10px;
+}
+
+.medication-list ul {
+  list-style: none;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.medication-list li {
+  background-color: #f3f4f6;
+  padding: 8px 12px;
+  border-radius: 20px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  border: 1px solid #e5e7eb;
+}
+
+.medication-list span {
+  color: #374151;
+  font-weight: 500;
+}
+
+.remove-btn {
+  background-color: #ef4444;
+  color: white;
+  border: none;
+  border-radius: 50%;
+  width: 20px;
+  height: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  font-size: 0.8em;
+  transition: all 0.3s ease;
+}
+
+.remove-btn:hover {
+  background-color: #dc2626;
+  transform: scale(1.1);
+}
+
+/* Prediction Buttons */
+.prediction-buttons {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 25px;
+  flex-wrap: wrap;
+}
+
+.primary-btn,
+.secondary-btn {
+  padding: 12px 24px;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  font-weight: 600;
+  font-size: 1em;
+  transition: all 0.3s ease;
+}
+
+.primary-btn {
+  background-color: #10b981;
+  color: white;
+}
+
+.primary-btn:hover:not(:disabled) {
+  background-color: #059669;
+  transform: translateY(-2px);
+  box-shadow: 0 5px 15px rgba(16, 185, 129, 0.3);
+}
+
+.secondary-btn {
+  background-color: #f59e0b;
+  color: white;
+}
+
+.secondary-btn:hover:not(:disabled) {
+  background-color: #d97706;
+  transform: translateY(-2px);
+  box-shadow: 0 5px 15px rgba(245, 158, 11, 0.3);
+}
+
+.primary-btn:disabled,
+.secondary-btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+/* Error Message */
+.error-message {
+  padding: 12px 16px;
+  background-color: #fee2e2;
+  border-left: 4px solid #ef4444;
+  color: #991b1b;
+  border-radius: 4px;
+  margin-bottom: 20px;
+  font-weight: 500;
+}
+
+/* Prediction Result */
+.prediction-result {
+  background: linear-gradient(135deg, #f5f7fa 0%, #f0f1f7 100%);
+  border-left: 5px solid #667eea;
+  border-radius: 8px;
+  padding: 25px;
+  margin-top: 25px;
+}
+
+.result-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+  border-bottom: 2px solid #e5e7eb;
+  padding-bottom: 15px;
+}
+
+.result-header h4 {
+  color: #1f2937;
+  margin: 0;
+  font-size: 1.3em;
+}
+
+.method-badge {
+  padding: 6px 12px;
+  border-radius: 20px;
+  font-size: 0.85em;
+  font-weight: 600;
+  display: inline-block;
+}
+
+.method-badge.xgboost {
+  background-color: #dbeafe;
+  color: #1e40af;
+}
+
+.method-badge.rule-based {
+  background-color: #fce7f3;
+  color: #be185d;
+}
+
+/* Primary Disease Card */
+.primary-disease-card {
+  background: white;
+  border-radius: 8px;
+  padding: 20px;
+  margin-bottom: 20px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  border: 2px solid #e5e7eb;
+}
+
+.disease-title {
+  color: #6b7280;
+  font-size: 0.9em;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  margin-bottom: 10px;
+}
+
+.confidence-bar {
+  width: 100%;
+  height: 30px;
+  background-color: #e5e7eb;
+  border-radius: 15px;
+  overflow: hidden;
+  margin-bottom: 10px;
+  border: 2px solid #d1d5db;
+}
+
+.confidence-fill {
+  height: 100%;
+  border-radius: 13px;
+  transition: width 0.5s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  font-weight: bold;
+  font-size: 0.9em;
+}
+
+.confidence-text {
+  text-align: right;
+  color: #6b7280;
+  font-weight: 600;
+  font-size: 0.95em;
+  margin-bottom: 12px;
+}
+
+.risk-badge {
+  display: inline-block;
+  padding: 8px 16px;
+  border-radius: 6px;
+  font-weight: 700;
+  font-size: 0.95em;
+  letter-spacing: 0.5px;
+}
+
+.risk-badge.risk-low {
+  background-color: #d1fae5;
+  color: #065f46;
+}
+
+.risk-badge.risk-moderate {
+  background-color: #fed7aa;
+  color: #92400e;
+}
+
+.risk-badge.risk-high {
+  background-color: #fee2e2;
+  color: #7f1d1d;
+}
+
+/* Associated Disease Risks Grid */
+.disease-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+  gap: 12px;
+  margin-top: 12px;
+}
+
+.disease-item {
+  background: #f9fafb;
+  border: 1px solid #e5e7eb;
+  border-radius: 8px;
+  padding: 12px;
+  text-align: center;
+  transition: all 0.3s ease;
+}
+
+.disease-item:hover {
+  border-color: #667eea;
+  box-shadow: 0 2px 8px rgba(102, 126, 234, 0.2);
+  transform: translateY(-2px);
+}
+
+.disease-name-small {
+  color: #1f2937;
+  font-weight: 600;
+  font-size: 0.95em;
+  margin-bottom: 8px;
+  word-wrap: break-word;
+  min-height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.mini-confidence-bar {
+  width: 100%;
+  height: 6px;
+  background-color: #e5e7eb;
+  border-radius: 3px;
+  overflow: hidden;
+  margin-bottom: 6px;
+}
+
+.mini-confidence-fill {
+  height: 100%;
+  transition: width 0.5s ease;
+}
+
+.disease-percentage {
+  color: #6b7280;
+  font-size: 0.9em;
+  font-weight: 600;
+}
+
+/* Top Diseases */
+.top-diseases {
+  background: white;
+  padding: 15px;
+  border-radius: 8px;
+  margin-bottom: 20px;
+}
+
+.top-diseases h5 {
+  color: #374151;
+  margin-top: 0;
+  margin-bottom: 12px;
+  font-size: 1.05em;
+}
+
+.top-diseases ul {
+  display: none;
+}
+
+.top-diseases li {
+  display: none;
+}
+
+.disease-confidence {
+  background-color: #f0f0f0;
+  padding: 4px 12px;
+  border-radius: 12px;
+  font-weight: 600;
+  color: #667eea;
+}
+
+/* Reasoning Section */
+.reasoning-section,
+.fallback-section,
+.medications-analyzed {
+  background: white;
+  padding: 15px;
+  border-radius: 8px;
+  margin-bottom: 15px;
+}
+
+.reasoning-section h5,
+.fallback-section h5,
+.medications-analyzed h5 {
+  color: #374151;
+  margin-top: 0;
+  margin-bottom: 10px;
+  font-size: 1.05em;
+}
+
+.reasoning-section p,
+.fallback-section p {
+  color: #6b7280;
+  line-height: 1.6;
+  margin: 0;
+  font-size: 0.95em;
+}
+
+.medications-analyzed ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.medications-analyzed li {
+  padding: 8px 0;
+  border-bottom: 1px solid #f3f4f6;
+  color: #6b7280;
+}
+
+.medications-analyzed li:last-child {
+  border-bottom: none;
+}
+
+/* Fallback Section */
+.fallback-section {
+  background-color: #fef3c7;
+  border-left: 4px solid #fbbf24;
+}
+
+.fallback-section h5 {
+  color: #92400e;
+}
+
+.fallback-section p {
+  color: #78350f;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .medication-input {
+    flex-direction: column;
+  }
+
+  .prediction-buttons {
+    flex-direction: column;
+  }
+
+  .primary-btn,
+  .secondary-btn {
+    width: 100%;
+  }
+
+  .disease-name {
+    font-size: 1.2em;
+  }
+
+  .medication-list ul {
+    flex-direction: column;
+  }
+
+  .medication-list li {
+    width: 100%;
+    justify-content: space-between;
+  }
+}

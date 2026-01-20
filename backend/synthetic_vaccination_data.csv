@@ -1,0 +1,34 @@
+age,vaccine_name,dosage,prevention_from_disease
+0,BCG,Single dose,Tuberculosis
+0,Hepatitis B,Birth dose,Hepatitis B infection
+2,DTP,Dose 1,"Diphtheria, Tetanus, Pertussis"
+2,Polio (IPV),Dose 1,Poliomyelitis
+2,Hib,Dose 1,Haemophilus influenzae type b
+2,Rotavirus,Dose 1,Severe diarrhea
+4,DTP,Dose 2,"Diphtheria, Tetanus, Pertussis"
+4,Polio (IPV),Dose 2,Poliomyelitis
+4,Hib,Dose 2,Haemophilus influenzae type b
+6,DTP,Dose 3,"Diphtheria, Tetanus, Pertussis"
+6,Polio (IPV),Dose 3,Poliomyelitis
+6,Hib,Dose 3,Haemophilus influenzae type b
+9,Measles,Single dose,Measles infection
+12,MMR,Dose 1,"Measles, Mumps, Rubella"
+12,Hepatitis A,Dose 1,Hepatitis A infection
+15,MMR,Dose 2,"Measles, Mumps, Rubella"
+18,DTP Booster,Booster dose,"Diphtheria, Tetanus, Pertussis"
+5,DTaP Booster,Booster,"Diphtheria, Tetanus, Pertussis"
+6,Polio Booster,Booster,Poliomyelitis
+10,Typhoid,Single dose,Typhoid fever
+12,HPV,Dose 1,Human Papillomavirus related cancers
+13,HPV,Dose 2,Human Papillomavirus related cancers
+15,Tetanus Booster,Booster,Tetanus infection
+18,Tetanus,Booster every 10 years,Tetanus infection
+20,Hepatitis B,3-dose series,Hepatitis B infection
+25,Influenza,Annual dose,Seasonal Flu
+30,COVID-19 Vaccine,2 doses + boosters,COVID-19 infection
+40,Influenza,Annual dose,Seasonal Flu
+60,Pneumococcal Vaccine,Single/booster,Pneumonia
+60,Shingles Vaccine,2 doses,Herpes Zoster
+65,Influenza,Annual dose,Seasonal Flu
+65,COVID-19 Booster,Booster dose,COVID-19 infection
+70,Tdap Booster,Booster,"Tetanus, Diphtheria, Pertussis"
